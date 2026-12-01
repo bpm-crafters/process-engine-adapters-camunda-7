@@ -134,6 +134,12 @@ strategy, including `custom` and `disabled`; the delivery strategy controls only
 
 #### Service tasks
 
+If Camunda confirms that a service task disappeared before a completion, BPMN error, or failure command reached it,
+the command future fails with the C7 adapter's `ExternalTaskNotFoundException`. Both remote delivery strategies log
+the rejected command once at `DEBUG`, even if the handler ignores the future, and end the local delivery with reason
+`DELETE`. If the exception propagates out of the handler, the adapter skips a follow-up failure command. Other HTTP
+404 responses follow normal failure handling.
+
 | Value | Effect |
 |-------|--------|
 | `remote_scheduled` | Polls external tasks over REST with the Feign-based client. |
@@ -164,6 +170,11 @@ Turns the remote adapter on or off. Default: `false`.
 | `deserialize-on-server` | `false` | Requests Camunda REST variable deserialization on the server side for scheduled pulls. |
 | `worker-thread-pool-size` | `10` | Thread pool size for scheduled service-task worker execution. |
 | `worker-thread-pool-queue-capacity` | `50` | Queue capacity for scheduled service-task worker execution. |
+
+The default supplier tracks retries in memory only when the failure command omits the retry count. If the
+command omits the backoff, the configured retry timeout still applies. The supplier evicts the least recently used
+retry state above 10,000 tracked tasks per adapter instance. If an evicted task is retried again, its count starts
+from the configured initial retry count.
 
 #### `user-tasks.*`
 

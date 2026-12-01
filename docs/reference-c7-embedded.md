@@ -109,6 +109,11 @@ dev:
 
 #### Service tasks
 
+If Camunda confirms that a service task disappeared before a completion, BPMN error, or failure command reached it,
+the command future fails with the C7 adapter's `ExternalTaskNotFoundException`. The adapter logs the rejected command
+once at `DEBUG`, even if the handler ignores the future, and ends the local delivery with reason `DELETE`. If the
+exception propagates out of the handler, the adapter skips a follow-up failure command.
+
 | Value | Effect |
 |-------|--------|
 | `embedded_scheduled` | Uses the built-in scheduler and the local `ExternalTaskService` to fetch-and-lock external tasks. |
@@ -135,6 +140,11 @@ Turns the embedded adapter on or off. Default: `true`.
 | `schedule-delivery-fixed-rate` | not set | Polling delay for `embedded_scheduled` as a `Duration`, e.g. `200ms`. Takes precedence over `schedule-delivery-fixed-rate-in-seconds`. Must be at least `1ms`. A value without unit is read as milliseconds. The delay starts after the previous pull finished, including its handlers. Every pull also runs the cleanup query for locked tasks, so short intervals add engine load. |
 | `execute-initial-pull-on-startup` | `true` | Triggers one initial pull while the process application enters the `RUNNING` lifecycle phase, before the recurring scheduler takes over. |
 | `execute-initial-pull-async` | `false` | Executes the initial pull on the service-task worker executor instead of waiting for it while entering `RUNNING`. |
+
+The default supplier tracks retries in memory only when the failure command omits the retry count. If the
+command omits the backoff, the configured retry timeout still applies. The supplier evicts the least recently used
+retry state above 10,000 tracked tasks per adapter instance. If an evicted task is retried again, its count starts
+from the configured initial retry count.
 
 #### `user-tasks.*`
 
