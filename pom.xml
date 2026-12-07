@@ -30,7 +30,7 @@
     <junit5.version>5.13.3</junit5.version>
     <jgiven.version>2.0.2</jgiven.version>
     <awaitility.version>4.4.0</awaitility.version>
-    <mockk.version>1.14.12</mockk.version>
+    <mockk.version>1.14.13</mockk.version>
     <logback.version>1.6.8</logback.version>
   </properties>
 
