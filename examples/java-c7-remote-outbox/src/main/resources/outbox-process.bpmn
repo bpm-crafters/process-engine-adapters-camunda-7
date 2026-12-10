@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" xmlns:camunda="http://camunda.org/schema/1.0/bpmn" xmlns:modeler="http://camunda.org/schema/modeler/1.0" id="definitions_outboxProcess" targetNamespace="http://bpmn.io/schema/bpmn" modeler:executionPlatform="Camunda Platform" modeler:executionPlatformVersion="7.24.0">
+  <bpmn:process id="outbox-process" name="Outbox Process" isExecutable="true" camunda:historyTimeToLive="180">
+    <bpmn:startEvent id="startEvent_orderReceived" name="Order received">
+      <bpmn:outgoing>flow_orderReceivedToReserveStock</bpmn:outgoing>
+    </bpmn:startEvent>
+    <bpmn:serviceTask id="reserve-stock" name="Reserve stock" camunda:type="external" camunda:topic="outbox-demo">
+      <bpmn:incoming>flow_orderReceivedToReserveStock</bpmn:incoming>
+      <bpmn:outgoing>flow_reserveStockToStockReserved</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:endEvent id="endEvent_stockReserved" name="Stock reserved">
+      <bpmn:incoming>flow_reserveStockToStockReserved</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:sequenceFlow id="flow_reserveStockToStockReserved" sourceRef="reserve-stock" targetRef="endEvent_stockReserved" />
+    <bpmn:sequenceFlow id="flow_orderReceivedToReserveStock" sourceRef="startEvent_orderReceived" targetRef="reserve-stock" />
+  </bpmn:process>
+  <bpmndi:BPMNDiagram id="BPMNDiagram_outbox-process">
+    <bpmndi:BPMNPlane id="BPMNPlane_outbox-process" bpmnElement="outbox-process">
+      <bpmndi:BPMNShape id="BPMNShape_startEvent_orderReceived" bpmnElement="startEvent_orderReceived">
+        <dc:Bounds x="80" y="102" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="64" y="144" width="68" height="28" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="BPMNShape_reserve-stock" bpmnElement="reserve-stock">
+        <dc:Bounds x="176" y="80" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="BPMNShape_endEvent_stockReserved" bpmnElement="endEvent_stockReserved">
+        <dc:Bounds x="336" y="102" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="320" y="144" width="68" height="28" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="BPMNEdge_flow_reserveStockToStockReserved" bpmnElement="flow_reserveStockToStockReserved">
+        <di:waypoint x="276" y="120" />
+        <di:waypoint x="336" y="120" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="BPMNEdge_flow_orderReceivedToReserveStock" bpmnElement="flow_orderReceivedToReserveStock">
+        <di:waypoint x="116" y="120" />
+        <di:waypoint x="176" y="120" />
+      </bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</bpmn:definitions>
