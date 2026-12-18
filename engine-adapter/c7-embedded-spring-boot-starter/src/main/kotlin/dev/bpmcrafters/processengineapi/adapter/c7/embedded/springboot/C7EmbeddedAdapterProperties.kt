@@ -23,12 +23,36 @@ class C7EmbeddedAdapterProperties(
    * Configuration of user tasks.
    */
   @NestedConfigurationProperty
-  val userTasks: UserTasks
+  val userTasks: UserTasks,
+
+  /**
+   * Configuration of resource deployment.
+   */
+  @NestedConfigurationProperty
+  val deployment: Deployment = Deployment(),
 ) {
 
   companion object {
     const val DEFAULT_PREFIX = "dev.bpm-crafters.process-api.adapter.c7embedded"
   }
+
+  /**
+   * Configuration for resource deployment.
+   */
+  data class Deployment(
+    /**
+     * If `true`, only changed resources of a bundle are deployed as new versions; unchanged ones keep their version.
+     */
+    val deployOnlyOnChange: Boolean = false,
+    /**
+     * Deployment name. Duplicates are filtered only among deployments of the same name and source; if unset, deployments stay unnamed, or are named `ProcessEngineApiEmbedded` when `deploy-only-on-change` is `true`.
+     */
+    val name: String? = null,
+    /**
+     * Deployment source, which also scopes duplicate filtering.
+     */
+    val source: String? = null,
+  )
 
   /**
    * Configuration for user task handling.

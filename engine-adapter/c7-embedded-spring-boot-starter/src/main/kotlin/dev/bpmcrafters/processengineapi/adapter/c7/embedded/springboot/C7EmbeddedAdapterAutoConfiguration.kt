@@ -127,9 +127,13 @@ class C7EmbeddedAdapterAutoConfiguration {
   fun deploymentApi(
     repositoryService: RepositoryService,
     commandExecutor: EngineCommandExecutor,
+    properties: C7EmbeddedAdapterProperties,
   ): DeploymentApi = DeploymentApiImpl(
     repositoryService = repositoryService,
     commandExecutor = commandExecutor,
+    deployOnlyOnChange = properties.deployment.deployOnlyOnChange,
+    deploymentName = properties.deployment.name,
+    deploymentSource = properties.deployment.source,
   )
 
   @Bean("c7embedded-user-task-modification-api")

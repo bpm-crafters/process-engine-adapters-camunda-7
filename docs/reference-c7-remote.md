@@ -187,6 +187,16 @@ from the configured initial retry count.
 | `execute-initial-pull-async` | `false` | Execute the initial pull on the user-task worker executor instead of waiting for it while entering `RUNNING`. |
 | `deserialize-on-server` | `false` | Requests Camunda REST variable deserialization on the server side for user-task polling. |
 
+#### `deployment.*`
+
+Settings for bundles deployed through `DeploymentApi`. The engine always filters duplicates: a bundle without changes creates no deployment. It compares each resource with the latest resource of the same name in the deployments with the same deployment name and source.
+
+| Property | Default | Description |
+|----------|---------|-------------|
+| `deploy-only-on-change` | `false` | If `true`, only the changed resources of a bundle get a new version. If `false`, one changed resource redeploys the whole bundle. |
+| `name` | `ProcessEngineApiRemote` | Deployment name. Give each service sharing an engine its own name, so their resources do not filter against each other. |
+| `source` | not set | Deployment source, a second scope for duplicate filtering. |
+
 ### Example with explicit scheduling settings
 
 ```yaml

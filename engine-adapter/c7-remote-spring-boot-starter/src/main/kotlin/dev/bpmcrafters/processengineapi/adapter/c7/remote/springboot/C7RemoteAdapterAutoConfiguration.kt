@@ -99,8 +99,11 @@ class C7RemoteAdapterAutoConfiguration {
 
   @Bean("c7remote-deploy-api")
   @Qualifier("c7remote-deploy-api")
-  fun deployApi(deploymentApiClient: DeploymentApiClient): DeploymentApi = DeploymentApiImpl(
-    deploymentApiClient = deploymentApiClient
+  fun deployApi(deploymentApiClient: DeploymentApiClient, properties: C7RemoteAdapterProperties): DeploymentApi = DeploymentApiImpl(
+    deploymentApiClient = deploymentApiClient,
+    deployOnlyOnChange = properties.deployment.deployOnlyOnChange,
+    deploymentName = properties.deployment.name,
+    deploymentSource = properties.deployment.source,
   )
 
   @Bean("c7remote-evaluate-decision-api")

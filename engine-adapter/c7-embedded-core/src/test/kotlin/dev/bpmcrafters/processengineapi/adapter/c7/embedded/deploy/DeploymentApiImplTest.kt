@@ -18,6 +18,7 @@ import java.util.*
 class DeploymentApiImplTest {
 
   private val repositoryService: RepositoryService = mock()
+  private val deploymentBuilder: DeploymentBuilder = givenDeploymentBuilder()
   private val deploymentApiImpl = DeploymentApiImpl(
     repositoryService = repositoryService,
     commandExecutor = EngineCommandExecutor { it.run() }
@@ -25,6 +26,53 @@ class DeploymentApiImplTest {
 
   @Test
   fun `empty tenant id was not set`() {
+    val deploymentInformation = deploymentApiImpl.deploy(simpleProcessBundle()).get()
+
+    verify(deploymentBuilder, never()).tenantId(any())
+    assertThat(deploymentInformation.tenantId).isNull()
+  }
+
+  @Test
+  fun `duplicate filtering, name and source are not set by default`() {
+    deploymentApiImpl.deploy(simpleProcessBundle()).get()
+
+    verify(deploymentBuilder, never()).enableDuplicateFiltering(any())
+    verify(deploymentBuilder, never()).name(any())
+    verify(deploymentBuilder, never()).source(any())
+  }
+
+  @Test
+  fun `deploy only on change filters duplicates under a fallback name, because the engine cannot filter unnamed deployments`() {
+    val deployOnlyOnChangeApi = DeploymentApiImpl(
+      repositoryService = repositoryService,
+      commandExecutor = EngineCommandExecutor { it.run() },
+      deployOnlyOnChange = true,
+    )
+
+    deployOnlyOnChangeApi.deploy(simpleProcessBundle()).get()
+
+    verify(deploymentBuilder).enableDuplicateFiltering(true)
+    verify(deploymentBuilder).name("ProcessEngineApiEmbedded")
+  }
+
+  @Test
+  fun `configured deployment name and source scope the deployment`() {
+    val scopedDeploymentApi = DeploymentApiImpl(
+      repositoryService = repositoryService,
+      commandExecutor = EngineCommandExecutor { it.run() },
+      deploymentName = "order-service",
+      deploymentSource = "order-service-source",
+    )
+
+    scopedDeploymentApi.deploy(simpleProcessBundle()).get()
+
+    verify(deploymentBuilder).name("order-service")
+    verify(deploymentBuilder).source("order-service-source")
+  }
+
+  private fun simpleProcessBundle() = DeployBundleCommand(listOf(NamedResource.fromClasspath("bpmn/simple-process.bpmn")), "")
+
+  private fun givenDeploymentBuilder(): DeploymentBuilder {
     val deploymentBuilder: DeploymentBuilder = mock()
     given(repositoryService.createDeployment()).willReturn(deploymentBuilder)
     val deployment: Deployment = mock()
@@ -32,15 +80,6 @@ class DeploymentApiImplTest {
     given(deployment.tenantId).willReturn(null)
     given(deployment.deploymentTime).willReturn(Date())
     given(deployment.id).willReturn("myDeploymentId")
-    val resource = NamedResource.fromClasspath("bpmn/simple-process.bpmn")
-
-    val deploymentInformation = deploymentApiImpl.deploy(
-      DeployBundleCommand(listOf(resource), "")
-    ).get()
-
-    verify(deploymentBuilder, never()).tenantId(any())
-    assertThat(deploymentInformation.tenantId).isNull()
+    return deploymentBuilder
   }
-
-
 }

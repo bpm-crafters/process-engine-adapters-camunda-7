@@ -13,8 +13,15 @@ import java.util.concurrent.CompletableFuture
 private val logger = KotlinLogging.logger {}
 
 class DeploymentApiImpl(
-  private val deploymentApiClient: DeploymentApiClient
+  private val deploymentApiClient: DeploymentApiClient,
+  private val deployOnlyOnChange: Boolean = false,
+  private val deploymentName: String = DEFAULT_DEPLOYMENT_NAME,
+  private val deploymentSource: String? = null,
 ) : DeploymentApi {
+
+  companion object {
+    const val DEFAULT_DEPLOYMENT_NAME = "ProcessEngineApiRemote"
+  }
 
   override fun deploy(cmd: DeployBundleCommand): CompletableFuture<DeploymentInformation> {
     require(cmd.resources.isNotEmpty()) { "Resources must not be empty, at least one resource must be provided." }
@@ -28,10 +35,10 @@ class DeploymentApiImpl(
       }
       val deployment = deploymentApiClient.createDeployment(
         tenantId, // tenant-id
-        null, // deployment-source
-        false, // deploy-changed-only
+        deploymentSource, // deployment-source
+        deployOnlyOnChange, // deploy-changed-only
         true, // enable-duplicate-filtering
-        "ProcessEngineApiRemote", // deployment name
+        deploymentName, // deployment name
         null, // deployment-activation-time
         cmd.resources.map { resource ->
           NamedResourceMultipartFile(resource)
