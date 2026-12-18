@@ -156,6 +156,16 @@ from the configured initial retry count.
 | `execute-initial-pull-on-startup` | `true` | Triggers one initial pull while the process application enters the `RUNNING` lifecycle phase, before the recurring scheduler takes over. |
 | `execute-initial-pull-async` | `false` | Executes the initial pull on the user-task worker executor instead of waiting for it while entering `RUNNING`. |
 
+#### `deployment.*`
+
+Settings for bundles deployed through `DeploymentApi`. By default every deployment creates a new version of every resource.
+
+| Property | Default | Description |
+|----------|---------|-------------|
+| `deploy-only-on-change` | `false` | If `true`, the engine filters duplicates and only changed resources get a new version. It compares each resource with the latest resource of the same name in the deployments with the same deployment name and source. |
+| `name` | not set | Deployment name. With `deploy-only-on-change` and no name, `ProcessEngineApiEmbedded` is used, because the engine does not filter unnamed deployments. |
+| `source` | not set | Deployment source, a second scope for duplicate filtering. |
+
 ### Example with explicit scheduling settings
 
 ```yaml
