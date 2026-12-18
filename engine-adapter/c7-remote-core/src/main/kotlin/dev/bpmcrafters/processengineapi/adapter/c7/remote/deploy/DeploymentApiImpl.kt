@@ -12,12 +12,15 @@ import java.util.concurrent.CompletableFuture
 
 private val logger = KotlinLogging.logger {}
 
-class DeploymentApiImpl(
+class DeploymentApiImpl @JvmOverloads constructor(
   private val deploymentApiClient: DeploymentApiClient,
   private val deployOnlyOnChange: Boolean = false,
   private val deploymentName: String = DEFAULT_DEPLOYMENT_NAME,
-  private val deploymentSource: String? = null,
+  deploymentSource: String? = null,
 ) : DeploymentApi {
+
+  // The engine compares a blank source as `process application` but stores it as is, so later deployments would never match it.
+  private val deploymentSource = deploymentSource?.takeUnless { it.isBlank() }
 
   companion object {
     const val DEFAULT_DEPLOYMENT_NAME = "ProcessEngineApiRemote"

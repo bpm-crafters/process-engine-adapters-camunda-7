@@ -54,5 +54,12 @@ internal class DeploymentApiImplTest {
     verify(deploymentApiClient).createDeployment(isNull(), eq("order-service-source"), eq(false), eq(true), eq("order-service"), isNull(), any())
   }
 
+  @Test
+  fun `blank deployment source is not sent, because the engine would not filter duplicates of it`() {
+    DeploymentApiImpl(deploymentApiClient, deploymentSource = "").deploy(simpleProcessBundle()).get()
+
+    verify(deploymentApiClient).createDeployment(isNull(), isNull(), eq(false), eq(true), eq("ProcessEngineApiRemote"), isNull(), any())
+  }
+
   private fun simpleProcessBundle() = DeployBundleCommand(listOf(NamedResource("simple-process.bpmn", "<definitions/>".byteInputStream())), "")
 }

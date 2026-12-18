@@ -19,13 +19,16 @@ private const val DUPLICATE_FILTERING_FALLBACK_DEPLOYMENT_NAME = "ProcessEngineA
 /**
  * Implementation for deployment API using repository service.
  */
-class DeploymentApiImpl(
+class DeploymentApiImpl @JvmOverloads constructor(
   private val repositoryService: RepositoryService,
   private val commandExecutor: EngineCommandExecutor,
   private val deployOnlyOnChange: Boolean = false,
   private val deploymentName: String? = null,
-  private val deploymentSource: String? = null,
+  deploymentSource: String? = null,
 ) : DeploymentApi {
+
+  // The engine compares a blank source as `process application` but stores it as is, so later deployments would never match it.
+  private val deploymentSource = deploymentSource?.takeUnless { it.isBlank() }
 
   override fun deploy(cmd: DeployBundleCommand): CompletableFuture<DeploymentInformation> {
     require(cmd.resources.isNotEmpty()) { "Resources must not be empty, at least one resource must be provided." }
