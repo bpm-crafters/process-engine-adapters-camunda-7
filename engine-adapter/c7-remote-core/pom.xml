@@ -64,7 +64,7 @@
     <dependency>
       <groupId>io.github.openfeign</groupId>
       <artifactId>feign-core</artifactId>
-      <version>13.18</version>
+      <version>13.19</version>
       <scope>provided</scope>
     </dependency>
     <dependency>
