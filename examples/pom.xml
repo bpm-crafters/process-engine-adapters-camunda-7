@@ -30,6 +30,7 @@
     <module>java-c7-embedded-sb4-jackson3</module>
     <module>java-c7-remote</module>
     <module>java-c7-remote-sb4</module>
+    <module>java-c7-remote-outbox</module>
   </modules>
 
   <dependencyManagement>
