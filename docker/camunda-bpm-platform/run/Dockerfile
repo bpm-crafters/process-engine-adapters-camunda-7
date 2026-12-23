@@ -1,3 +1,5 @@
+ARG JAVA_VERSION=21
+
 FROM --platform=$BUILDPLATFORM alpine:3.22 AS download
 
 ARG CAMUNDA_VERSION=7.24.0
@@ -13,7 +15,7 @@ COPY camunda.sh /camunda/camunda.sh
 RUN chmod +x /camunda/camunda.sh
 
 
-FROM eclipse-temurin:17-jre
+FROM eclipse-temurin:${JAVA_VERSION}-jre
 
 LABEL org.opencontainers.image.source="https://github.com/bpm-crafters/process-engine-adapters-camunda-7"
 LABEL org.opencontainers.image.description="Camunda 7 Run Community Edition, built from the official distribution"

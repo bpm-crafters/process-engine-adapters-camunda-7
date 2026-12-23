@@ -18,7 +18,9 @@ import org.springframework.boot.WebApplicationType
 import org.springframework.boot.autoconfigure.ImportAutoConfiguration
 import org.springframework.boot.autoconfigure.SpringBootApplication
 import org.springframework.boot.builder.SpringApplicationBuilder
+import org.springframework.cloud.openfeign.EnableFeignClients
 import org.springframework.context.ConfigurableApplicationContext
+import org.testcontainers.containers.BindMode
 import org.testcontainers.containers.GenericContainer
 import org.testcontainers.containers.wait.strategy.Wait
 
@@ -66,6 +68,7 @@ class C7RemoteProcessTestInitializer : ProcessTestInitializer {
   private fun startContainer(image: String?): GenericContainer<*> = GenericContainer(image ?: C7RemoteProcessTestEngine.DEFAULT_IMAGE)
     .withCommand("./camunda.sh", "--rest")
     .withEnv("CAMUNDA_BPM_DEFAULT-SERIALIZATION-FORMAT", "application/json")
+    .withClasspathResourceMapping("/c7-rest-clock-util.jar", "/camunda/extensions/", BindMode.READ_ONLY)
     .withExposedPorts(8080)
     .waitingFor(Wait.forHttp("/engine-rest/engine/").forPort(8080))
     .apply { start() }
@@ -93,4 +96,5 @@ class C7RemoteProcessTestInitializer : ProcessTestInitializer {
 @SpringBootApplication
 @EnableCamundaFeignClients
 @ImportAutoConfiguration(FeignClientConfiguration::class, ValueMapperConfiguration::class)
+@EnableFeignClients
 private class C7RemoteProcessTestApplication

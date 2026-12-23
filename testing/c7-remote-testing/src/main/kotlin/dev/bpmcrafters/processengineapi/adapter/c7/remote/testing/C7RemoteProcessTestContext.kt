@@ -18,7 +18,7 @@ class C7RemoteProcessTestContext(
   override fun query(): ProcessTestQueryApi = queryApi
   override fun assertions(): ProcessTestAssertApi = C7RemoteProcessTestAssertApi(application, queryApi, polling)
   override fun payloads(): ProcessTestPayloadApi = C7RemoteProcessTestPayloadApi(application)
-  override fun capabilities(): ProcessTestCapabilities = C7RemoteProcessTestCapabilities()
+  override fun capabilities(): ProcessTestCapabilities = C7RemoteProcessTestCapabilities(application)
   override fun diagnostics() = ProcessTestDiagnostics(polling)
   override fun close() {
     application.close(); stopHandler.invoke()

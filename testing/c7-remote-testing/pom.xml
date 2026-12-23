@@ -34,6 +34,11 @@
       <version>${c7.version}</version>
     </dependency>
     <dependency>
+      <groupId>io.holunda.c7</groupId>
+      <artifactId>c7-rest-clock-util</artifactId>
+      <version>${c7.version}</version>
+    </dependency>
+    <dependency>
       <groupId>org.testcontainers</groupId>
       <artifactId>testcontainers</artifactId>
     </dependency>
@@ -85,5 +90,32 @@
         <directory>../c7-embedded-testing/src/test/resources</directory>
       </testResource>
     </testResources>
+    <plugins>
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-dependency-plugin</artifactId>
+        <executions>
+          <execution>
+            <id>copy</id>
+            <phase>package</phase>
+            <goals>
+              <goal>copy</goal>
+            </goals>
+            <configuration>
+              <artifactItems>
+                <artifactItem>
+                  <groupId>io.holunda.c7</groupId>
+                  <artifactId>c7-rest-clock-util</artifactId>
+                  <classifier>standalone</classifier>
+                  <version>${c7.version}</version>
+                  <outputDirectory>${project.build.outputDirectory}</outputDirectory>
+                  <destFileName>c7-rest-clock-util.jar</destFileName>
+                </artifactItem>
+              </artifactItems>
+            </configuration>
+          </execution>
+        </executions>
+      </plugin>
+    </plugins>
   </build>
 </project>
