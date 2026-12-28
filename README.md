@@ -14,16 +14,23 @@ This library provides an adapter implementation of Process Engine API for Camund
 
 | Adapter-7 Version                                                                                     | Camunda 7 Version | API Version |
 |-------------------------------------------------------------------------------------------------------|-------------------|-------------|
+| [2026.11.3](https://github.com/bpm-crafters/process-engine-adapters-camunda-7/releases/tag/2026.11.3) | 7.24.0            | 1.8         |
+| [2026.11.2](https://github.com/bpm-crafters/process-engine-adapters-camunda-7/releases/tag/2026.11.2) | 7.24.0            | 1.8         |
+| [2026.11.1](https://github.com/bpm-crafters/process-engine-adapters-camunda-7/releases/tag/2026.11.1) | 7.24.0            | 1.7         |
 | [2026.10.1](https://github.com/bpm-crafters/process-engine-adapters-camunda-7/releases/tag/2026.10.1) | 7.24.0            | 1.7         |
 | [2026.09.2](https://github.com/bpm-crafters/process-engine-adapters-camunda-7/releases/tag/2026.09.2) | 7.24.0            | 1.7         |
 | [2026.09.1](https://github.com/bpm-crafters/process-engine-adapters-camunda-7/releases/tag/2026.09.1) | 7.24.0            | 1.7         |
+| [2026.07.1](https://github.com/bpm-crafters/process-engine-adapters-camunda-7/releases/tag/2026.07.01) | 7.24.0            | 1.7         |
 | [2026.06.2](https://github.com/bpm-crafters/process-engine-adapters-camunda-7/releases/tag/2026.06.2) | 7.24.0            | 1.7         |
 | [2026.06.1](https://github.com/bpm-crafters/process-engine-adapters-camunda-7/releases/tag/2026.06.1) | 7.24.0            | 1.6         |
-| [2026.04.2](https://github.com/bpm-crafters/process-engine-adapters-camunda-7/releases/tag/2026.04.1) | 7.24.0            | 1.5         |
+| [2026.04.2](https://github.com/bpm-crafters/process-engine-adapters-camunda-7/releases/tag/2026.04.2) | 7.24.0            | 1.5         |
 | [2026.04.1](https://github.com/bpm-crafters/process-engine-adapters-camunda-7/releases/tag/2026.04.1) | 7.24.0            | 1.5         |
 | [2026.02.1](https://github.com/bpm-crafters/process-engine-adapters-camunda-7/releases/tag/2026.02.1) | 7.24.0            | 1.5         |
 | [2025.11.1](https://github.com/bpm-crafters/process-engine-adapters-camunda-7/releases/tag/2025.11.1) | 7.24.0            | 1.4         |
-| [2025.07.1](https://github.com/bpm-crafters/process-engine-adapters-camunda-7/releases/tag/2025.07.1) | 7.23.4            | 1.3         |
+| [2025.08.3](https://github.com/bpm-crafters/process-engine-adapters-camunda-7/releases/tag/2025.08.3) | 7.23.0            | 1.3         |
+| [2025.08.2](https://github.com/bpm-crafters/process-engine-adapters-camunda-7/releases/tag/2025.08.2) | 7.23.0            | 1.3         |
+| [2025.08.1](https://github.com/bpm-crafters/process-engine-adapters-camunda-7/releases/tag/2025.08.1) | 7.23.0            | 1.3         |
+| [2025.07.1](https://github.com/bpm-crafters/process-engine-adapters-camunda-7/releases/tag/2025.07.1) | 7.23.0            | 1.3         |
 
 
 ## 📚 Documentation
