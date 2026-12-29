@@ -8,7 +8,7 @@ Source and build workflow: [bpm-crafters/process-engine-adapters-camunda-7](http
 
 | Tag | Distribution |
 |---|---|
-| `run-7.24.0` | Camunda 7 Run 7.24.0 |
+| `run-7.24.0` | Camunda 7 Run 7.24.0 / Java 21 |
 
 Tags follow `<distribution>-<version>`. Images are available for `linux/amd64` and `linux/arm64`.
 
@@ -158,7 +158,7 @@ GenericContainer("bpmcrafters/camunda-bpm-platform:run-7.24.0")
 
 - Only the bundled H2 database; no MySQL or PostgreSQL drivers and no `DB_*` variables.
 - No `WAIT_FOR`, `tini` or JMX Prometheus agent.
-- Based on `eclipse-temurin:17-jre`, running as user `1000`.
+- Based on `eclipse-temurin:21-jre`, running as user `1000`.
 
 These images are meant for development and testing. Camunda 7 CE no longer receives patches; for production use, consider the Camunda 7 Enterprise Edition.
 
