@@ -27,7 +27,7 @@ jobs:
     name: Build and publish Camunda 7 Run image
     steps:
       - name: Checkout code
-        uses: actions/checkout@v7.0.1
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
       - name: Log in to Docker Hub
         if: inputs.dry_run != true
